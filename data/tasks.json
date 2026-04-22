@@ -1,0 +1,202 @@
+[
+  {
+    "task_id": "fact_01",
+    "task_type": "factual",
+    "title": "Столица Австралии",
+    "system_prompt": "Ты отвечаешь кратко и точно. Не добавляй лишних рассуждений.",
+    "user_prompt": "Назови столицу Австралии. Ответь одним предложением не длиннее 12 слов.",
+    "constraints": {
+      "must_include": [
+        "Канберра"
+      ],
+      "forbidden": [
+        "Сидней",
+        "Мельбурн"
+      ],
+      "max_words": 12,
+      "max_sentences": 1
+    }
+  },
+  {
+    "task_id": "fact_02",
+    "task_type": "factual",
+    "title": "Год первого полёта Гагарина",
+    "system_prompt": "Ты отвечаешь кратко и точно. Не добавляй лишних рассуждений.",
+    "user_prompt": "В каком году Юрий Гагарин совершил первый полёт в космос? Ответь одним коротким предложением.",
+    "constraints": {
+      "must_include": [
+        "1961"
+      ],
+      "forbidden": [],
+      "max_words": 10,
+      "max_sentences": 1
+    }
+  },
+  {
+    "task_id": "fact_03",
+    "task_type": "factual",
+    "title": "Химический символ золота",
+    "system_prompt": "Ты отвечаешь кратко и точно. Не добавляй лишних рассуждений.",
+    "user_prompt": "Какой химический символ у золота? Ответ без пояснений, максимум 5 слов.",
+    "constraints": {
+      "must_include": [
+        "Au"
+      ],
+      "forbidden": [],
+      "max_words": 5,
+      "max_sentences": 1
+    }
+  },
+  {
+    "task_id": "fact_04",
+    "task_type": "factual",
+    "title": "Планета-гигант",
+    "system_prompt": "Ты отвечаешь кратко и точно. Не добавляй лишних рассуждений.",
+    "user_prompt": "Какая планета является крупнейшей в Солнечной системе? Ответь максимум тремя словами.",
+    "constraints": {
+      "must_include": [
+        "Юпитер"
+      ],
+      "forbidden": [],
+      "max_words": 3,
+      "max_sentences": 1
+    }
+  },
+  {
+    "task_id": "json_01",
+    "task_type": "json",
+    "title": "Извлечение данных о встрече",
+    "system_prompt": "Ты возвращаешь только валидный JSON без пояснений и без markdown.",
+    "user_prompt": "Извлеки данные из фразы: \"Встреча с командой продукта в пятницу в 15:30, переговорка Orion.\" Верни JSON с ключами event, day, time, location.",
+    "constraints": {
+      "required_keys": [
+        "event",
+        "day",
+        "time",
+        "location"
+      ],
+      "strict_json_only": true
+    }
+  },
+  {
+    "task_id": "json_02",
+    "task_type": "json",
+    "title": "Классификация обращения клиента",
+    "system_prompt": "Ты возвращаешь только валидный JSON без пояснений и без markdown.",
+    "user_prompt": "Клиент пишет: \"Не могу войти в личный кабинет после смены пароля\". Верни JSON с ключами category, urgency, needs_human.",
+    "constraints": {
+      "required_keys": [
+        "category",
+        "urgency",
+        "needs_human"
+      ],
+      "strict_json_only": true
+    }
+  },
+  {
+    "task_id": "json_03",
+    "task_type": "json",
+    "title": "Извлечение заказа",
+    "system_prompt": "Ты возвращаешь только валидный JSON без пояснений и без markdown.",
+    "user_prompt": "Из текста \"Заказал 2 большие пиццы пепперони и 1 колу 0.5\" извлеки JSON с ключами items_count, items, drink.",
+    "constraints": {
+      "required_keys": [
+        "items_count",
+        "items",
+        "drink"
+      ],
+      "strict_json_only": true
+    }
+  },
+  {
+    "task_id": "json_04",
+    "task_type": "json",
+    "title": "Мини-аннотация статьи",
+    "system_prompt": "Ты возвращаешь только валидный JSON без пояснений и без markdown.",
+    "user_prompt": "Текст: \"Компания открыла новый дата-центр и сократила задержки API на 18%.\" Верни JSON с ключами topic, action, metric.",
+    "constraints": {
+      "required_keys": [
+        "topic",
+        "action",
+        "metric"
+      ],
+      "strict_json_only": true
+    }
+  },
+  {
+    "task_id": "style_01",
+    "task_type": "style",
+    "title": "Формальный email",
+    "system_prompt": "Переписывай текст в указанном стиле, не меняя смысл.",
+    "user_prompt": "Перепиши в формальном деловом стиле: \"Привет! Мы немного задержимся с отчётом, пришлём завтра утром.\"",
+    "constraints": {
+      "target_style": "formal_business",
+      "min_words": 8,
+      "max_words": 30,
+      "target_markers": [
+        "Здравствуйте",
+        "отчёт",
+        "завтра"
+      ],
+      "forbidden_markers": [
+        "Привет!",
+        "немного"
+      ]
+    }
+  },
+  {
+    "task_id": "style_02",
+    "task_type": "style",
+    "title": "Дружелюбный стиль",
+    "system_prompt": "Переписывай текст в указанном стиле, не меняя смысл.",
+    "user_prompt": "Сделай текст более дружелюбным и разговорным: \"Ваш запрос получен. Ответ будет предоставлен в течение двух рабочих дней.\"",
+    "constraints": {
+      "target_style": "friendly",
+      "min_words": 8,
+      "max_words": 28,
+      "target_markers": [
+        "ответ",
+        "дней"
+      ],
+      "forbidden_markers": [
+        "предоставлен"
+      ]
+    }
+  },
+  {
+    "task_id": "style_03",
+    "task_type": "style",
+    "title": "Короткий маркетинговый стиль",
+    "system_prompt": "Переписывай текст в указанном стиле, не меняя смысл.",
+    "user_prompt": "Перепиши в коротком маркетинговом стиле: \"Наше приложение помогает планировать задачи и отслеживать привычки.\"",
+    "constraints": {
+      "target_style": "marketing",
+      "min_words": 6,
+      "max_words": 20,
+      "target_markers": [
+        "приложение"
+      ],
+      "forbidden_markers": []
+    }
+  },
+  {
+    "task_id": "style_04",
+    "task_type": "style",
+    "title": "Нейтральный официальный стиль",
+    "system_prompt": "Переписывай текст в указанном стиле, не меняя смысл.",
+    "user_prompt": "Сделай текст нейтральным официальным: \"Мы быстро починили баг и уже всё залили на сервер.\"",
+    "constraints": {
+      "target_style": "neutral_official",
+      "min_words": 8,
+      "max_words": 24,
+      "target_markers": [
+        "ошиб",
+        "сервер"
+      ],
+      "forbidden_markers": [
+        "баг",
+        "залили"
+      ]
+    }
+  }
+]
